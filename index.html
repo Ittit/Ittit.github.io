@@ -1,67 +1,284 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈屿 CHEN YU — 独立开发者 · 视觉设计师</title>
+  <meta name="description" content="陈屿的个人主页：在代码与像素之间，构建有温度的数字体验。作品集、设计与开发履历。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Noto+Serif+SC:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-  <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <meta name="description" content="Ittit.GitHub.io : Ittit博客">
+  <div class="grain" aria-hidden="true"></div>
 
-    <link rel="stylesheet" type="text/css" media="screen" href="stylesheets/stylesheet.css">
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#top">陈屿<span class="nav-logo-mark">®</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="analysis.html">技术分析</a>
+      <a href="csdn-coordinates.html">转载收藏</a>
+      <a href="#about">关于</a>
+      <a href="#craft">能力</a>
+      <a href="#journey">年表</a>
+      <a href="#contact" class="nav-cta">联系 ↗</a>
+    </nav>
+  </header>
 
-    <title>Ittit.GitHub.io</title>
-  </head>
+  <main id="top">
 
-  <body>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-side" aria-hidden="true">
+        <span class="hero-vertical">作品集 · 贰零贰陆</span>
+        <span class="hero-vertical hero-vertical--lat">PORTFOLIO — VOL.04</span>
+      </div>
 
-    <!-- HEADER -->
-    <div id="header_wrap" class="outer">
-        <header class="inner">
-          <a id="forkme_banner" href="https://github.com/Ittit">View on GitHub</a>
+      <div class="hero-main">
+        <p class="hero-kicker reveal"><span class="dot"></span>独立开发者 · 视觉设计师 · 杭州</p>
+        <h1 class="hero-name">
+          <span class="hero-line reveal" style="--d:.08s">陈&nbsp;<em class="hero-em">YU</em></span>
+          <span class="hero-line reveal" style="--d:.18s">屿<span class="hero-num" aria-hidden="true">04</span></span>
+        </h1>
+        <p class="hero-tagline reveal" style="--d:.3s">
+          在代码与像素之间，<br>构建<em>有温度</em>的数字体验。
+        </p>
+        <div class="hero-meta reveal" style="--d:.42s">
+          <span>可用性极高的界面</span>
+          <span class="hero-meta-sep">/</span>
+          <span>被低估的版式</span>
+          <span class="hero-meta-sep">/</span>
+          <span>恰到好处的动效</span>
+        </div>
+      </div>
 
-          <h1 id="project_title">Ittit.GitHub.io</h1>
-          <h2 id="project_tagline">Ittit博客</h2>
+      <a class="hero-scroll" href="#works" aria-label="向下滚动至作品">
+        <span class="hero-scroll-line"></span>
+        <span class="hero-scroll-text">下 滑 浏 览</span>
+      </a>
+    </section>
 
-        </header>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>版式设计 — Typography · 交互开发 — Code · 品牌视觉 — Identity · 动效设计 — Motion · 数据可视化 — Data ·</span>
+        <span>版式设计 — Typography · 交互开发 — Code · 品牌视觉 — Identity · 动效设计 — Motion · 数据可视化 — Data ·</span>
+      </div>
     </div>
 
-    <!-- MAIN CONTENT -->
-    <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-        <h3>
-<a id="welcome-to-github-pages" class="anchor" href="#welcome-to-github-pages" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Welcome to GitHub Pages.</h3>
+    <!-- ============ WORKS ============ -->
+    <section class="works section" id="works">
+      <div class="section-head reveal">
+        <span class="section-index">01</span>
+        <h2 class="section-title">精选作品</h2>
+        <span class="section-note">Selected Works<br><i>2023 — 2026</i></span>
+      </div>
 
-<p>This automatic page generator is the easiest way to create beautiful pages for all of your projects. Author your page content here <a href="https://guides.github.com/features/mastering-markdown/">using GitHub Flavored Markdown</a>, select a template crafted by a designer, and publish. After your page is generated, you can check out the new <code>gh-pages</code> branch locally. If you’re using GitHub Desktop, simply sync your repository and you’ll see the new branch.</p>
+      <ul class="works-list">
+        <li class="work reveal">
+          <a class="work-link" href="analysis.html">
+            <span class="work-no">01</span>
+            <div class="work-body">
+              <h3 class="work-title">视频坐标转换分析</h3>
+              <p class="work-desc">从世界坐标到像素坐标的系统性技术分析：原理、算法选型与工程化落地。</p>
+            </div>
+            <div class="work-meta">
+              <span class="work-tags">技术研究 / 长文</span>
+              <span class="work-year">2026</span>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </li>
+        <li class="work reveal">
+          <a class="work-link" href="csdn-coordinates.html">
+            <span class="work-no">02</span>
+            <div class="work-body">
+              <h3 class="work-title">相机坐标系相互转换浅析</h3>
+              <p class="work-desc">浅析世界/相机/图像/像素四坐标系原理与转换关系，相机标定与计算机视觉基础（转载收藏）。</p>
+            </div>
+            <div class="work-meta">
+              <span class="work-tags">技术研究 / 转载</span>
+              <span class="work-year">2019</span>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </li>
+        <li class="work reveal">
+          <a class="work-link" href="#contact">
+            <span class="work-no">03</span>
+            <div class="work-body">
+              <h3 class="work-title">墨迹 · 书法练习应用</h3>
+              <p class="work-desc">以笔锋轨迹实时评分的线上书法教室，服务 12 万书法爱好者。</p>
+            </div>
+            <div class="work-meta">
+              <span class="work-tags">Web / 交互设计</span>
+              <span class="work-year">2025</span>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </li>
+        <li class="work reveal">
+          <a class="work-link" href="#contact">
+            <span class="work-no">04</span>
+            <div class="work-body">
+              <h3 class="work-title">山海经 · 神话可视化</h3>
+              <p class="work-desc">将《山海经》异兽地理谱系转译为可探索的交互星图，获站酷推荐。</p>
+            </div>
+            <div class="work-meta">
+              <span class="work-tags">数据可视化 / WebGL</span>
+              <span class="work-year">2024</span>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </li>
+        <li class="work reveal">
+          <a class="work-link" href="#contact">
+            <span class="work-no">05</span>
+            <div class="work-body">
+              <h3 class="work-title">拾光 · 家庭相册工具</h3>
+              <p class="work-desc">为三代同堂家庭设计的照片整理应用，语音讲述每一段回忆。</p>
+            </div>
+            <div class="work-meta">
+              <span class="work-tags">iOS / 产品设计</span>
+              <span class="work-year">2024</span>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </li>
+        <li class="work reveal">
+          <a class="work-link" href="#contact">
+            <span class="work-no">06</span>
+            <div class="work-body">
+              <h3 class="work-title">节气厨房</h3>
+              <p class="work-desc">随二十四节气更新的食谱与风物志，慢内容站点年度编辑精选。</p>
+            </div>
+            <div class="work-meta">
+              <span class="work-tags">Web / 内容设计</span>
+              <span class="work-year">2023</span>
+            </div>
+            <span class="work-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-<h3>
-<a id="designer-templates" class="anchor" href="#designer-templates" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Designer Templates</h3>
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="section-head reveal">
+        <span class="section-index">02</span>
+        <h2 class="section-title">关于我</h2>
+        <span class="section-note">About</span>
+      </div>
 
-<p>We’ve crafted some handsome templates for you to use. Go ahead and click 'Continue to layouts' to browse through them. You can easily go back to edit your page before publishing. After publishing your page, you can revisit the page generator and switch to another theme. Your Page content will be preserved.</p>
+      <div class="about-grid">
+        <p class="about-lead reveal">
+          我是陈屿，一名介于<em>设计师与工程师</em>之间的独立创作者。
+          过去八年，我为初创团队与个人品牌设计了四十余个数字产品——
+          我相信好的界面像好的排版：安静、准确，且经得起注视。
+        </p>
+        <ul class="about-stats reveal" style="--d:.15s">
+          <li><strong data-count="8">0</strong><span>年 · 从业经历</span></li>
+          <li><strong data-count="42">0</strong><span>个 · 交付项目</span></li>
+          <li><strong data-count="12">0</strong><span>项 · 设计奖项</span></li>
+        </ul>
+      </div>
+    </section>
 
-<h3>
-<a id="creating-pages-manually" class="anchor" href="#creating-pages-manually" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Creating pages manually</h3>
+    <!-- ============ CRAFT ============ -->
+    <section class="craft section" id="craft">
+      <div class="section-head reveal">
+        <span class="section-index">03</span>
+        <h2 class="section-title">手艺</h2>
+        <span class="section-note">Craft &amp; Tools</span>
+      </div>
 
-<p>If you prefer to not use the automatic generator, push a branch named <code>gh-pages</code> to your repository to create a page manually. In addition to supporting regular HTML content, GitHub Pages support Jekyll, a simple, blog aware static site generator. Jekyll makes it easy to create site-wide headers and footers without having to copy them across every page. It also offers intelligent blog support and other advanced templating features.</p>
+      <div class="craft-grid">
+        <article class="craft-card reveal">
+          <span class="craft-no">i.</span>
+          <h3 class="craft-name">交互开发</h3>
+          <p class="craft-detail">TypeScript · React · Vue · WebGL · Canvas 动效与可视化实现</p>
+        </article>
+        <article class="craft-card reveal" style="--d:.1s">
+          <span class="craft-no">ii.</span>
+          <h3 class="craft-name">视觉设计</h3>
+          <p class="craft-detail">品牌识别 · 版式系统 · 字体排印 · 印刷与屏幕双栖</p>
+        </article>
+        <article class="craft-card reveal" style="--d:.2s">
+          <span class="craft-no">iii.</span>
+          <h3 class="craft-name">产品设计</h3>
+          <p class="craft-detail">用户研究 · 信息架构 · 原型验证 · Figma / Protopie</p>
+        </article>
+        <article class="craft-card reveal" style="--d:.3s">
+          <span class="craft-no">iv.</span>
+          <h3 class="craft-name">影像</h3>
+          <p class="craft-detail">人文纪实摄影 · 胶片扫描 · 为设计注入真实颗粒</p>
+        </article>
+      </div>
+    </section>
 
-<h3>
-<a id="authors-and-contributors" class="anchor" href="#authors-and-contributors" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Authors and Contributors</h3>
+    <!-- ============ JOURNEY ============ -->
+    <section class="journey section" id="journey">
+      <div class="section-head reveal">
+        <span class="section-index">04</span>
+        <h2 class="section-title">年表</h2>
+        <span class="section-note">Journey</span>
+      </div>
 
-<p>You can @mention a GitHub username to generate a link to their profile. The resulting <code>&lt;a&gt;</code> element will link to the contributor’s GitHub Profile. For example: In 2007, Chris Wanstrath (<a href="https://github.com/defunkt" class="user-mention">@defunkt</a>), PJ Hyett (<a href="https://github.com/pjhyett" class="user-mention">@pjhyett</a>), and Tom Preston-Werner (<a href="https://github.com/mojombo" class="user-mention">@mojombo</a>) founded GitHub.</p>
+      <ol class="journey-list">
+        <li class="journey-item reveal">
+          <span class="journey-year">2023 — 今</span>
+          <div class="journey-body">
+            <h3 class="journey-role">独立开发者 / 设计师</h3>
+            <p class="journey-note">运营个人工作室，专注文化类数字产品与开源字体计划。</p>
+          </div>
+        </li>
+        <li class="journey-item reveal">
+          <span class="journey-year">2020 — 2023</span>
+          <div class="journey-body">
+            <h3 class="journey-role">高级交互设计师 · 某互联网公司</h3>
+            <p class="journey-note">负责亿级用户工具类产品的设计系统与体验升级。</p>
+          </div>
+        </li>
+        <li class="journey-item reveal">
+          <span class="journey-year">2016 — 2020</span>
+          <div class="journey-body">
+            <h3 class="journey-role">视觉设计师 · 品牌工作室</h3>
+            <p class="journey-note">服务出版与艺文机构，从书籍装帧走向屏幕。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-<h3>
-<a id="support-or-contact" class="anchor" href="#support-or-contact" aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Support or Contact</h3>
+    <!-- ============ CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <div class="section-head reveal">
+        <span class="section-index">05</span>
+        <h2 class="section-title">联系</h2>
+        <span class="section-note">Say Hello</span>
+      </div>
 
-<p>Having trouble with Pages? Check out our <a href="https://help.github.com/pages">documentation</a> or <a href="https://github.com/contact">contact support</a> and we’ll help you sort it out.</p>
-      </section>
-    </div>
+      <div class="contact-main reveal">
+        <p class="contact-pre">有项目想聊聊？</p>
+        <a class="contact-mail" href="mailto:hello@chenyu.design">hello@chenyu.design</a>
+        <ul class="contact-links">
+          <li><a href="mailto:hello@chenyu.design">Email ↗</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble ↗</a></li>
+          <li><a href="https://weibo.com" target="_blank" rel="noopener">微博 ↗</a></li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- FOOTER  -->
-    <div id="footer_wrap" class="outer">
-      <footer class="inner">
-        <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
-      </footer>
-    </div>
+  </main>
 
-    
+  <footer class="footer">
+    <span>© <span id="year">2026</span> 陈屿 CHEN YU</span>
+    <span class="footer-note">以字排版 · 以码筑梦</span>
+    <a href="#top" class="footer-top">回到顶部 ↑</a>
+  </footer>
 
-  </body>
+  <script src="main.js"></script>
+</body>
 </html>

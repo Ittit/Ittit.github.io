@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相机坐标系相互转换浅析 — 陈屿 CHEN YU</title>
+  <meta name="description" content="浅析世界坐标系、相机坐标系、图像坐标系、像素坐标系之间的相互转换，以及内参矩阵、外参矩阵与扭转因子。转载收藏。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Noto+Serif+SC:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="index.html">陈屿<span class="nav-logo-mark">®</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html#works">作品</a>
+      <a href="analysis.html">技术分析</a>
+      <a href="csdn-coordinates.html" class="nav-cta">转载收藏 ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="a-hero">
+      <div class="a-hero-inner">
+        <p class="a-kicker reveal in"><span class="dot"></span>技术研究 · TECH NOTES · NO.02</p>
+        <h1 class="a-title reveal in">相机坐标系相互转换浅析</h1>
+        <p class="a-subtitle reveal in">世界坐标系 · 相机坐标系 · 图像坐标系 · 像素坐标系 —— 内参矩阵 · 外参矩阵 · 扭转因子</p>
+        <div class="a-question reveal in">
+          <span class="a-question-label">文章来源</span>
+          <p class="a-question-text">《浅析相机相关坐标系的相互转换》—— 原作者 土豪gold，发布于 CSDN（2019-05-15，2.7w 阅读）。本页为学习用途的全文存档，版权归原作者所有，侵权请联系删除。<a href="https://blog.csdn.net/qq_15029743/article/details/90215104" target="_blank" rel="noopener" style="color:var(--cinnabar);text-decoration:underline;">查看原文 ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <article class="a-body">
+<p>最近在网上看到了很多关于坐标系转换的帖子，但是其内容很多都是相互转载（甚至还有一部分是错误的），同时大部分的文章内容都是告诉你四种坐标系间的相互转化的数学公式，看完之后很多时候还是不知所云，本文意在深入浅出的围绕这四种坐标系的坐标系的建立、为什么要涉及这种坐标系、四种坐标系间的转换关系来展开，我们会在讲解的过程中通过问题的方式以及引入概念的方式来辅助读者更好的理解这四种坐标系的意义。</p>
+
+<h2 class="a-h" id="c1"><strong>引入概念一：相机成像模型</strong></h2>
+<p>引入这个概念有助于后面我们更好的理解四种坐标系的建立以及其存在的意义，各位读者应该对此部分内容有所理解：</p>
+<figure class="a-fig"><img src="images/csdn-01.png" alt="相机成像模型" loading="lazy"><figcaption class="a-figcap">相机成像模型</figcaption></figure>
+
+<h2 class="a-h" id="c2"><strong>引入概念二：参考坐标系的关系</strong></h2>
+<figure class="a-fig"><img src="images/csdn-02.png" alt="参考坐标系的关系" loading="lazy"><figcaption class="a-figcap">参考坐标系的关系</figcaption></figure>
+<p>这里，我们终于迎来了我们需要说明的四个坐标系的定义，分别是：</p>
+<p><strong>1、图像像素坐标系</strong>：表示场景中三维点在图像平面上的投影，其坐标原点在CCD图像平面的左上角，u轴平行于CCD平面水平向右，v轴垂直于u轴向下，坐标使用（u,v）来表示。注：这里的（u,v）表示的是该像素在数组中的列数和行数</p>
+<p><strong>2、图像物理坐标系</strong>：其坐标原点在CCD图像平面的中心，x,y轴分别平行于图像像素坐标系的坐标轴，坐标用(x,y)表示。</p>
+<p><strong>3、相机坐标系</strong>：以相机的光心为坐标系原点，X,Y轴平行于图像坐标系的X,Y轴，相机的光轴为Z轴，坐标系满足右手法则。注：这里所指的相机的光心可以简单的理解为相机透镜的几何中心</p>
+<p><strong>4、世界坐标系</strong>：也称为绝对坐标系，用于表示场景点的绝对坐标</p>
+
+<h2 class="a-h" id="c3"><strong>问题一：图像像素坐标系和图像物理坐标系区别是什么？有什么意义？</strong></h2>
+<p>很多读者看能看完这两个坐标系会觉得两者很相似，两个轴方向相同，处于同一平面，貌似只有原点不同。但实际上，两者的主要区别在于两者所代表的含义：</p>
+<p>1、图像像素坐标系是以像素为单位来描述一个点的位置的，单位只是一个计数单位（好比某同学是在班级里在第二排、第三列）</p>
+<p>2、图像物理坐标系是以物理单位（mm）来描述一个点的位置的，是具有实际物理含义的点（同样的例子，以班级几何中心为原点定义一个X,Y轴，告诉你某同学位于这个坐标轴的（4米，-5米）处，你也可以唯一的找到这个同学）</p>
+<p>3、上述两个坐标系具有转换关系，下面的内容会写到</p>
+
+<h2 class="a-h" id="c4"><strong>坐标转换一：图像像素坐标系和图像物理坐标系的转换</strong></h2>
+<p>这里我们需要先放一张像平面的正视图来更好的说明这个转换关系：</p>
+<figure class="a-fig"><img src="images/csdn-03.png" alt="像平面正视图" loading="lazy"><figcaption class="a-figcap">像平面正视图</figcaption></figure>
+<p>由两个坐标系间的关系我们可以得到如下的转换关系：其中dx和dy表示每一个像素在u轴和v轴方向上的物理尺寸：</p>
+<figure class="a-fig"><img src="images/csdn-04.png" alt="像素坐标系与物理坐标系的转换关系" loading="lazy"><figcaption class="a-figcap">像素坐标系与物理坐标系的转换关系</figcaption></figure>
+<p>通常，我们更倾向于将上面的式子表示为矩阵形式：</p>
+<figure class="a-fig"><img src="images/csdn-05.png" alt="转换关系的矩阵形式" loading="lazy"><figcaption class="a-figcap">转换关系的矩阵形式</figcaption></figure>
+
+<h2 class="a-h" id="c5"><strong>坐标转换二：相机坐标系和世界坐标系的转换</strong></h2>
+<h3 class="a-h" id="c6"><strong>引入概念三：刚体变换</strong></h3>
+<p>刚体变换只改变物体的空间位置(平移)和朝向(旋转)，而不改变其形状的变换（一种记忆方法，硬的东西：比如石头，你不能改变他的形状，只能把它旋转或者平移），可用两个变量来描述：正交单位旋转矩阵R，三维平移矢量T</p>
+<figure class="a-fig"><img src="images/csdn-06.png" alt="刚体变换示意" loading="lazy"><figcaption class="a-figcap">刚体变换示意</figcaption></figure>
+<p>根据刚体变换，我们依旧可以用矩阵的形式来表示两个坐标系的转换：</p>
+<figure class="a-fig"><img src="images/csdn-07.png" alt="刚体变换的矩阵表示" loading="lazy"><figcaption class="a-figcap">刚体变换的矩阵表示</figcaption></figure>
+<h3 class="a-h" id="c7"><strong>扩展阅读一：旋转矩阵和平移矢量</strong></h3>
+<p>有了上部分的内容，其实很多读者还想知道那旋转矩阵和平移矢量究竟是如何求得的呢?其实平移矢量我们很好理解，就是我们沿着各轴方向的平移量。而旋转矩阵却不是很好理解，在这里我们做一个具体的说明：</p>
+<p>旋转一共有三个自由度，即绕x,y,z旋转，根据旋转角度我们可以在各个方向上将旋转写成矩阵的形式，分别为r1,r2,r3，如下图所示，而旋转矩阵即为三个自由度的旋转矩阵的乘积，即：R=r1×r2×r3</p>
+<figure class="a-fig"><img src="images/csdn-08.png" alt="三个自由度的旋转矩阵" loading="lazy"><figcaption class="a-figcap">三个自由度的旋转矩阵</figcaption></figure>
+
+<h2 class="a-h" id="c8"><strong>坐标转换三：相机坐标系和图像物理坐标系间的转换</strong></h2>
+<p>这个转换呢，其实我们非常好理解，就是一个透视的关系，而实际运算过程中呢也就是利用三角形的相似性来进行计算的，首先我们看一下两个坐标系间的透视关系示意图：</p>
+<figure class="a-fig"><img src="images/csdn-09.png" alt="相机坐标系与图像物理坐标系的透视关系" loading="lazy"><figcaption class="a-figcap">相机坐标系与图像物理坐标系的透视关系</figcaption></figure>
+<p>在这里，我们可以轻松的由三角形的相似原理可以得到如下的公式：</p>
+<figure class="a-fig"><img src="images/csdn-10.png" alt="由三角形相似得到的投影公式" loading="lazy"><figcaption class="a-figcap">由三角形相似得到的投影公式</figcaption></figure>
+<p>同样，可以用矩阵的形式来表示：</p>
+<figure class="a-fig"><img src="images/csdn-11.png" alt="透视投影的矩阵形式" loading="lazy"><figcaption class="a-figcap">透视投影的矩阵形式</figcaption></figure>
+
+<h2 class="a-h" id="c9"><strong>扩展阅读二：投影矩阵，扭转因子，内参矩阵，外参矩阵</strong></h2>
+<p>有了上面的式子我们把各个式子进行替换和组合就得到了一个长等式：</p>
+<figure class="a-fig"><img src="images/csdn-12.png" alt="投影矩阵与内外参矩阵的完整等式" loading="lazy"><figcaption class="a-figcap">投影矩阵与内外参矩阵的完整等式</figcaption></figure>
+<p>其中：</p>
+<p>1、P为3×4矩阵，称为<strong>投影矩阵</strong></p>
+<p>2、s称为<strong>扭转因子</strong></p>
+<p>3、ku=f/dx，kv=f/dy</p>
+<p>4、K完全由ku,kv,s,u0,v0决定，只与相机内参有关，称为<strong>相机的内参矩阵</strong></p>
+<p>5、[R T]由相机相对于世界坐标系的方位决定，称为<strong>相机的外参矩阵</strong></p>
+
+<h2 class="a-h" id="c10"><strong>扩展阅读三：坐标系间转换图示</strong></h2>
+<figure class="a-fig"><img src="images/csdn-13.png" alt="坐标系间转换关系图示" loading="lazy"><figcaption class="a-figcap">坐标系间转换关系图示</figcaption></figure>
+
+<h2 class="a-h" id="c11"><strong>参考文献</strong></h2>
+<ol>
+<li>《计算机双目立体视觉》/ 高宏伟著</li>
+<li><a href="https://blog.csdn.net/waeceo/article/details/50580607" target="_blank" rel="noopener">https://blog.csdn.net/waeceo/article/details/50580607</a></li>
+<li><a href="https://blog.csdn.net/xueluowutong/article/details/80950915" target="_blank" rel="noopener">https://blog.csdn.net/xueluowutong/article/details/80950915</a></li>
+<li><a href="https://blog.csdn.net/lyhbkz/article/details/82841511" target="_blank" rel="noopener">https://blog.csdn.net/lyhbkz/article/details/82841511</a></li>
+</ol>
+    </article>
+
+    <nav class="toc" id="toc" aria-label="文章目录">
+      <div class="toc-head"><span class="toc-title">目录</span><span class="toc-title-latin">CONTENTS</span></div>
+      <div class="toc-scroll" id="tocScroll">
+        <ul class="toc-list">
+          <li class="toc-l2"><a class="toc-link" href="#c1" data-target="c1"><span class="toc-mark"></span><span class="toc-text">引入概念一：相机成像模型</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c2" data-target="c2"><span class="toc-mark"></span><span class="toc-text">引入概念二：参考坐标系的关系</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c3" data-target="c3"><span class="toc-mark"></span><span class="toc-text">问题一：像素坐标系与物理坐标系的区别</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c4" data-target="c4"><span class="toc-mark"></span><span class="toc-text">坐标转换一：像素坐标系 ↔ 物理坐标系</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c5" data-target="c5"><span class="toc-mark"></span><span class="toc-text">坐标转换二：相机坐标系 ↔ 世界坐标系</span></a></li>
+          <li class="toc-l3"><a class="toc-link" href="#c6" data-target="c6"><span class="toc-mark"></span><span class="toc-text">引入概念三：刚体变换</span></a></li>
+          <li class="toc-l3"><a class="toc-link" href="#c7" data-target="c7"><span class="toc-mark"></span><span class="toc-text">扩展阅读一：旋转矩阵和平移矢量</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c8" data-target="c8"><span class="toc-mark"></span><span class="toc-text">坐标转换三：相机坐标系 ↔ 物理坐标系</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c9" data-target="c9"><span class="toc-mark"></span><span class="toc-text">扩展阅读二：投影矩阵 · 扭转因子 · 内外参</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c10" data-target="c10"><span class="toc-mark"></span><span class="toc-text">扩展阅读三：坐标系间转换图示</span></a></li>
+          <li class="toc-l2"><a class="toc-link" href="#c11" data-target="c11"><span class="toc-mark"></span><span class="toc-text">参考文献</span></a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <footer class="footer">
+      <span>© <span id="year">2026</span> 陈屿 CHEN YU</span>
+      <span class="footer-note">以字排版 · 以码筑梦</span>
+      <a href="#top" class="footer-top">回到顶部 ↑</a>
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+  </script>
+
+  <script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+    if (!links.length) return;
+    var heads = links.map(function (a) {
+      return document.getElementById(a.getAttribute('data-target'));
+    });
+    var tocScroll = document.getElementById('tocScroll');
+    var active = -1;
+    function update() {
+      var cur = -1;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i] && heads[i].getBoundingClientRect().top <= 140) cur = i;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) cur = heads.length - 1;
+      if (cur === active) return;
+      active = cur;
+      links.forEach(function (a, i) { a.classList.toggle('toc-active', i === cur); });
+      var el = cur >= 0 ? links[cur] : null;
+      if (el && tocScroll) {
+        var t = el.offsetTop - tocScroll.clientHeight / 2 + el.clientHeight / 2;
+        tocScroll.scrollTop = Math.max(0, t);
+      }
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }, { passive: true });
+    update();
+  })();
+  </script>
+</body>
+</html>
